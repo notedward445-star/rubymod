@@ -41,3 +41,6 @@ Ruby Tier mod, Minecraft 26.3, Fabric, Java 25. GitHub Actions builds it and upl
 - RubyLoot.java adds one ruby by chance: mineshaft 6%, toolsmith and weaponsmith 7.7%, outpost, dungeon, stronghold (3 tables), end city, mansion 6.6%.
 - Smoke test now checks chest odds (3000 rolls each) and drops.
 - Fixed the chest test (server prints 'Count:'); the loot code itself was correct.
+
+## 2026-12-30: bonus ruby
+- Ruby ore has a second loot pool: 25% chance of one extra ruby per ore mined (golden or ruby pickaxe, not with Silk Touch), on top of Fortune.

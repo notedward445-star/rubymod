@@ -10,6 +10,7 @@ os.makedirs(pack + "/data/rolls/function", exist_ok=True)
 open(pack + "/pack.mcmeta", "w").write('{"pack":{"description":"test","min_format":121,"max_format":121}}')
 for i, table in enumerate(CHESTS):
     open(f"{pack}/data/rolls/function/t{i}.mcfunction", "w").write(f"loot spawn 0 205 0 loot minecraft:{table}\n" * 3000)
+open(pack + "/data/rolls/function/mine.mcfunction", "w").write("loot spawn 0 205 0 mine 0 200 0 minecraft:golden_pickaxe\n" * 3000)
 server = subprocess.Popen(["./gradlew", "runServer", "--no-daemon"], stdout=open("server.log", "w"), stderr=subprocess.STDOUT)
 
 def note(kind, text):
@@ -63,6 +64,17 @@ note("notice", "ore by height in 64 chunks: " + ", ".join(f"y{l}..{h}={n}" for (
 if bands[(-64, 11)] or not bands[(12, 19)]:
     note("error", "ore height rule is broken")
     bad.append("height")
+# Bonus ruby: 3000 mines should average 1.25 rubies.
+send(2, "setblock 0 200 0 rubymod:ruby_ore")
+send(2, "kill @e[type=item]")
+send(2, "function rolls:mine")
+reply = send(2, "execute if items entity @e[type=item] contents rubymod:ruby")
+found = re.search(r"Count: (\d+)", reply)
+average = int(found.group(1)) / 3000 if found else 0
+note("notice", f"rubies per ore mined without Fortune: {average:.3f} (want 1.25)")
+if abs(average - 1.25) > 0.04:
+    note("error", "bonus ruby rate is wrong")
+    bad.append("bonus")
 # Chest odds.
 odds = []
 for i, (table, chance) in enumerate(CHESTS.items()):
@@ -85,7 +97,7 @@ for tool in ("minecraft:golden_pickaxe", "minecraft:iron_pickaxe", "minecraft:di
 results.append("surface cluster: " + send(2, "place feature rubymod:ruby_surface_cluster 0 150 0"))
 note("notice", " | ".join(results))
 for line, wanted in zip(results, (1, 0, 0, 0, 1)):
-    if f"Dropped {wanted} " not in line:
+    if (wanted == 0 and "Dropped 0 " not in line) or (wanted and "Dropped 0 " in line):
         note("error", "wrong drop: " + line)
         bad.append(line)
 send(2, "stop")
