@@ -22,3 +22,5 @@ Ruby Tier mod, Minecraft 26.3, Fabric, Java 25. GitHub Actions builds it and upl
 - Added the optional programmer-art resource pack (original pixels, not Mojang's textures).
 - Added the server smoke test to the build workflow.
 - Still to do: check textures and surface clusters by eye in game.
+- Combined the smoke test messages (GitHub shows only ten per step).
+- Test passed: 63 ore blocks in 8 chunks; golden pickaxe dropped 1 ruby; iron, diamond, netherite and ruby pickaxes dropped nothing.
