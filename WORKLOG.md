@@ -44,3 +44,6 @@ Ruby Tier mod, Minecraft 26.3, Fabric, Java 25. GitHub Actions builds it and upl
 
 ## 2026-12-30: bonus ruby
 - Ruby ore has a second loot pool: 25% chance of one extra ruby per ore mined (golden or ruby pickaxe, not with Silk Touch), on top of Fortune.
+
+## 2026-12-30: ruby burns
+- Removed fire resistance from the ruby gem, tools and armor.
