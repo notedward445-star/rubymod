@@ -89,7 +89,10 @@ for i, (table, chance) in enumerate(CHESTS.items()):
 note("notice", "chest odds: " + ", ".join(odds))
 send(2, "kill @e[type=item]")
 # Same count inside a badlands (mesa) biome.
-located = send(2, "locate biome minecraft:badlands")
+for px, pz in ((0, 0), (10000, 0), (-10000, 0), (0, 10000), (0, -10000), (20000, 20000), (-20000, -20000), (30000, -10000)):
+    located = send(2, f"execute positioned {px} 64 {pz} run locate biome minecraft:badlands")
+    if "Could not find" not in located:
+        break
 where = re.search(r"(-?\d+), \S+?, (-?\d+)", located)
 if not where:
     note("warning", "mesa locate reply: " + located)
