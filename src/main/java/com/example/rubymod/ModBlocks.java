@@ -1,14 +1,17 @@
 package com.example.rubymod;
 
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -36,8 +39,14 @@ public final class ModBlocks {
 	}
 
 	private static void generate(String name, GenerationStep.Decoration step) {
+		add(name, BiomeSelectors.foundInOverworld(), step);
+		// A second roll in badlands (mesa) biomes doubles the chance there.
+		add(name + "_badlands", BiomeSelectors.tag(BiomeTags.IS_BADLANDS), step);
+	}
+
+	private static void add(String name, Predicate<BiomeSelectionContext> biomes, GenerationStep.Decoration step) {
 		ResourceKey<PlacedFeature> key = ResourceKey.create(Registries.PLACED_FEATURE, RubyMod.id(name));
-		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), step, key);
+		BiomeModifications.addFeature(biomes, step, key);
 	}
 
 	public static void initialize() {

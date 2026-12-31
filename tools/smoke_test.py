@@ -88,6 +88,18 @@ for i, (table, chance) in enumerate(CHESTS.items()):
         bad.append(table)
 note("notice", "chest odds: " + ", ".join(odds))
 send(2, "kill @e[type=item]")
+# Same count inside a badlands (mesa) biome.
+where = re.search(r"\[(-?\d+), \S+, (-?\d+)\]", send(2, "locate biome minecraft:badlands"))
+if where:
+    bx, bz = (int(v) // 16 * 16 for v in where.groups())
+    send(2, f"forceload add {bx-64} {bz-64} {bx+63} {bz+63}")
+    time.sleep(60)
+    total = 0
+    for x in range(bx - 64, bx + 64, 16):
+        for z in range(bz - 64, bz + 64, 16):
+            found = re.search(r"filled (\d+)", send(2, f"fill {x} 12 {z} {x+15} 63 {z+15} minecraft:glass replace rubymod:ruby_ore"))
+            total += int(found.group(1)) if found else 0
+    note("notice", f"mesa: ore blocks y12..63 in 64 chunks around {bx},{bz}: {total}")
 # Drop rules.
 send(2, "setblock 0 200 0 rubymod:ruby_ore")
 results = []

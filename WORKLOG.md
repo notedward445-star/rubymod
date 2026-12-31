@@ -50,3 +50,7 @@ Ruby Tier mod, Minecraft 26.3, Fabric, Java 25. GitHub Actions builds it and upl
 
 ## 2026-12-30: half as much ruby ore
 - Veins per chunk 5 -> uniform 2 to 3 (average 2.5). Surface clusters 1 in 40 -> 1 in 80 chunks. Chest loot unchanged.
+
+## 2026-12-30: bigger veins, mesa bonus
+- Vein size 4 -> 8, same veins per chunk.
+- Badlands get a second copy of the vein and surface cluster features (double chance). Clusters can now sit on terracotta and red sand.
