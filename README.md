@@ -8,7 +8,7 @@
 Test in a dev client with `./gradlew runClient`.
 
 ## Crafting
-Ruby: netherite scrap in the middle, diamonds left and right, redstone blocks above and below.
+Rubies: mine ruby ore with a golden pickaxe (most common around y=12; rare clusters on the surface).
 Tools and armor use the normal vanilla shapes with rubies (and sticks).
 
 ## Balance
