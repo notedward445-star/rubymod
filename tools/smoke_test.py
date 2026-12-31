@@ -43,16 +43,21 @@ def run(command):
 run("forceload add -64 -64 63 63")
 time.sleep(60)
 # Count generated ore in a few chunks by replacing it.
+total = 0
 for x in (-64, -32, 0, 32):
     for z in (-32, 0):
-        run(f"fill {x} -20 {z} {x+15} 44 {z+15} minecraft:glass replace rubymod:ruby_ore")
-        run(f"fill {x} -20 {z} {x+15} 44 {z+15} minecraft:glass replace rubymod:deepslate_ruby_ore")
+        for ore in ("ruby_ore", "deepslate_ruby_ore"):
+            reply = send(2, f"fill {x} -20 {z} {x+15} 44 {z+15} minecraft:glass replace rubymod:{ore}")
+            total += sum(int(n) for n in re.findall(r"\d+", reply))
+note("notice", f"ore blocks found in 8 chunks: {total}")
 # Drop rules.
-run("setblock 0 200 0 rubymod:ruby_ore")
-for tool in ("golden_pickaxe", "diamond_pickaxe", "netherite_pickaxe"):
-    run(f"loot spawn 0 205 0 mine 0 200 0 minecraft:{tool}")
-run("loot spawn 0 205 0 mine 0 200 0 rubymod:ruby_pickaxe")
-run("place feature rubymod:ruby_surface_cluster 0 150 0")
+send(2, "setblock 0 200 0 rubymod:ruby_ore")
+results = []
+for tool in ("minecraft:golden_pickaxe", "minecraft:iron_pickaxe", "minecraft:diamond_pickaxe",
+             "minecraft:netherite_pickaxe", "rubymod:ruby_pickaxe"):
+    results.append(f"{tool}: " + send(2, f"loot spawn 0 205 0 mine 0 200 0 {tool}"))
+results.append("surface cluster: " + send(2, "place feature rubymod:ruby_surface_cluster 0 150 0"))
+note("notice", " | ".join(results))
 send(2, "stop")
 server.wait(timeout=180)
 sys.exit(1 if bad else 0)
