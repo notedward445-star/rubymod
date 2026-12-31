@@ -35,3 +35,8 @@ Ruby Tier mod, Minecraft 26.3, Fabric, Java 25. GitHub Actions builds it and upl
 - Removed deepslate ruby ore. Ore now only at y=12 to 44, densest near 12 (biased_to_bottom); surface clusters also need y>=12.
 - Added advancements in data/rubymod/advancement/: Red Emerald? (tab root), Mine Like a King, Red Skin.
 - To check in game: mining time and that the three advancements pop.
+
+## 2026-12-30: faster mining, ruby pickaxe, chest loot
+- Ore hardness 120: 15 s with a golden pickaxe. RubyOreBlock makes the ruby pickaxe take 7.5 s; it now gets drops too.
+- RubyLoot.java adds one ruby by chance: mineshaft 6%, toolsmith and weaponsmith 7.7%, outpost, dungeon, stronghold (3 tables), end city, mansion 6.6%.
+- Smoke test now checks chest odds (3000 rolls each) and drops.

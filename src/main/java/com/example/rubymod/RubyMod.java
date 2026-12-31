@@ -14,5 +14,6 @@ public class RubyMod implements ModInitializer {
 	public void onInitialize() {
 		ModItems.initialize();
 		ModBlocks.initialize();
+		RubyLoot.initialize();
 	}
 }

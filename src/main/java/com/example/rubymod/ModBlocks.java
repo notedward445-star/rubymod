@@ -1,5 +1,7 @@
 package com.example.rubymod;
 
+import java.util.function.Function;
+
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -18,12 +20,13 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /** Ruby ore. Which tool gets drops is set in data/rubymod/loot_table/blocks. */
 public final class ModBlocks {
-	public static final Block RUBY_ORE = register("ruby_ore", 280.0F, SoundType.STONE);
-	public static final Block RUBY_BLOCK = register("ruby_block", 5.0F, SoundType.METAL);
+	public static final Block RUBY_ORE = register("ruby_ore", 120.0F, SoundType.STONE, RubyOreBlock::new);
+	public static final Block RUBY_BLOCK = register("ruby_block", 5.0F, SoundType.METAL, Block::new);
 
-	private static Block register(String name, float hardness, SoundType sound) {
+	private static Block register(String name, float hardness, SoundType sound,
+			Function<BlockBehaviour.Properties, Block> factory) {
 		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, RubyMod.id(name));
-		Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, new Block(BlockBehaviour.Properties.of()
+		Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, factory.apply(BlockBehaviour.Properties.of()
 				.strength(hardness, 3.0F).sound(sound).requiresCorrectToolForDrops().setId(blockKey)));
 
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, RubyMod.id(name));

@@ -4,6 +4,12 @@ import os, re, socket, struct, subprocess, sys, time
 os.makedirs("run", exist_ok=True)
 open("run/eula.txt", "w").write("eula=true\n")
 open("run/server.properties", "w").write("enable-rcon=true\nrcon.password=test\nrcon.port=25575\nlevel-seed=1\nonline-mode=false\n")
+CHESTS = {"chests/abandoned_mineshaft": 0.06, "chests/village/village_toolsmith": 0.077, "chests/village/village_weaponsmith": 0.077, "chests/pillager_outpost": 0.066, "chests/simple_dungeon": 0.066, "chests/stronghold_corridor": 0.066, "chests/stronghold_crossing": 0.066, "chests/stronghold_library": 0.066, "chests/end_city_treasure": 0.066, "chests/woodland_mansion": 0.066}
+pack = "run/world/datapacks/rolls"
+os.makedirs(pack + "/data/rolls/function", exist_ok=True)
+open(pack + "/pack.mcmeta", "w").write('{"pack":{"description":"test","min_format":121,"max_format":121}}')
+for i, table in enumerate(CHESTS):
+    open(f"{pack}/data/rolls/function/t{i}.mcfunction", "w").write(f"loot spawn 0 205 0 loot minecraft:{table}\n" * 3000)
 server = subprocess.Popen(["./gradlew", "runServer", "--no-daemon"], stdout=open("server.log", "w"), stderr=subprocess.STDOUT)
 
 def note(kind, text):
@@ -57,6 +63,19 @@ note("notice", "ore by height in 64 chunks: " + ", ".join(f"y{l}..{h}={n}" for (
 if bands[(-64, 11)] or not bands[(12, 19)]:
     note("error", "ore height rule is broken")
     bad.append("height")
+# Chest odds.
+odds = []
+for i, (table, chance) in enumerate(CHESTS.items()):
+    send(2, "kill @e[type=item]")
+    send(2, f"function rolls:t{i}")
+    reply = send(2, "execute if items entity @e[type=item] contents rubymod:ruby")
+    found = re.search(r"count: (\d+)", reply)
+    percent = int(found.group(1)) / 30 if found else 0
+    odds.append(f"{table.split('/')[-1]} {percent:.1f}% (want {chance * 100:.1f})")
+    if abs(percent - chance * 100) > 2:
+        bad.append(table)
+note("notice", "chest odds: " + ", ".join(odds))
+send(2, "kill @e[type=item]")
 # Drop rules.
 send(2, "setblock 0 200 0 rubymod:ruby_ore")
 results = []
@@ -65,6 +84,10 @@ for tool in ("minecraft:golden_pickaxe", "minecraft:iron_pickaxe", "minecraft:di
     results.append(f"{tool}: " + send(2, f"loot spawn 0 205 0 mine 0 200 0 {tool}"))
 results.append("surface cluster: " + send(2, "place feature rubymod:ruby_surface_cluster 0 150 0"))
 note("notice", " | ".join(results))
+for line, wanted in zip(results, (1, 0, 0, 0, 1)):
+    if f"Dropped {wanted} " not in line:
+        note("error", "wrong drop: " + line)
+        bad.append(line)
 send(2, "stop")
 server.wait(timeout=180)
 sys.exit(1 if bad else 0)

@@ -6,7 +6,10 @@
       "condition": {
         "type": "minecraft:match_tool",
         "predicate": {
-          "items": "minecraft:golden_pickaxe"
+          "items": [
+            "minecraft:golden_pickaxe",
+            "rubymod:ruby_pickaxe"
+          ]
         }
       },
       "entries": [
