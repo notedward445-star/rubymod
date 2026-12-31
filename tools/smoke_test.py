@@ -67,11 +67,9 @@ if bands[(-64, 11)] or not bands[(12, 19)]:
 odds = []
 for i, (table, chance) in enumerate(CHESTS.items()):
     send(2, "kill @e[type=item]")
-    ran = send(2, f"function rolls:t{i}")
+    send(2, f"function rolls:t{i}")
     reply = send(2, "execute if items entity @e[type=item] contents rubymod:ruby")
-    found = re.search(r"count: (\d+)", reply)
-    if i == 0:
-        note("warning", f"debug: function=[{ran}] count=[{reply}] single=[" + send(2, f"loot spawn 0 205 0 loot minecraft:{table}") + "]")
+    found = re.search(r"Count: (\d+)", reply)
     percent = int(found.group(1)) / 30 if found else 0
     odds.append(f"{table.split('/')[-1]} {percent:.1f}% (want {chance * 100:.1f})")
     if abs(percent - chance * 100) > 2:

@@ -40,3 +40,4 @@ Ruby Tier mod, Minecraft 26.3, Fabric, Java 25. GitHub Actions builds it and upl
 - Ore hardness 120: 15 s with a golden pickaxe. RubyOreBlock makes the ruby pickaxe take 7.5 s; it now gets drops too.
 - RubyLoot.java adds one ruby by chance: mineshaft 6%, toolsmith and weaponsmith 7.7%, outpost, dungeon, stronghold (3 tables), end city, mansion 6.6%.
 - Smoke test now checks chest odds (3000 rolls each) and drops.
+- Fixed the chest test (server prints 'Count:'); the loot code itself was correct.
