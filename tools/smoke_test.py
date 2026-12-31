@@ -89,7 +89,10 @@ for i, (table, chance) in enumerate(CHESTS.items()):
 note("notice", "chest odds: " + ", ".join(odds))
 send(2, "kill @e[type=item]")
 # Same count inside a badlands (mesa) biome.
-where = re.search(r"\[(-?\d+), \S+, (-?\d+)\]", send(2, "locate biome minecraft:badlands"))
+located = send(2, "locate biome minecraft:badlands")
+where = re.search(r"(-?\d+), \S+?, (-?\d+)", located)
+if not where:
+    note("warning", "mesa locate reply: " + located)
 if where:
     bx, bz = (int(v) // 16 * 16 for v in where.groups())
     send(2, f"forceload add {bx-64} {bz-64} {bx+63} {bz+63}")
