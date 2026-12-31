@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "rubymod",
+  "version": "${version}",
+  "name": "Ruby Tier",
+  "description": "Ruby tools and armor, a tier above netherite.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.rubymod.RubyMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

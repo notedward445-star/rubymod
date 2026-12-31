@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "R R"
+  ],
+  "key": {
+    "R": "rubymod:ruby"
+  },
+  "result": {
+    "id": "rubymod:ruby_helmet",
+    "count": 1
+  }
+}

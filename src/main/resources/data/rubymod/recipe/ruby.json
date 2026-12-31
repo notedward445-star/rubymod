@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " r ",
+    "dnd",
+    " r "
+  ],
+  "key": {
+    "r": "minecraft:redstone_block",
+    "d": "minecraft:diamond",
+    "n": "minecraft:netherite_scrap"
+  },
+  "result": {
+    "id": "rubymod:ruby",
+    "count": 1
+  }
+}
