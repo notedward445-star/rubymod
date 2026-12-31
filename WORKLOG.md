@@ -24,3 +24,8 @@ Ruby Tier mod, Minecraft 26.3, Fabric, Java 25. GitHub Actions builds it and upl
 - Still to do: check textures and surface clusters by eye in game.
 - Combined the smoke test messages (GitHub shows only ten per step).
 - Test passed: 63 ore blocks in 8 chunks; golden pickaxe dropped 1 ruby; iron, diamond, netherite and ruby pickaxes dropped nothing.
+
+## 2026-12-30: owner's textures
+- Replaced default textures with the owner's Ruby_Items.zip and pack textures with programmerartruby.zip.
+- Not in those zips, so derived: deepslate ore, both spear textures, baby armor.
+- Added Block of Ruby (9 rubies, reversible; any pickaxe).

@@ -20,6 +20,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 public final class ModBlocks {
 	public static final Block RUBY_ORE = register("ruby_ore", 3.0F, SoundType.STONE);
 	public static final Block DEEPSLATE_RUBY_ORE = register("deepslate_ruby_ore", 4.5F, SoundType.DEEPSLATE);
+	public static final Block RUBY_BLOCK = register("ruby_block", 5.0F, SoundType.METAL);
 
 	private static Block register(String name, float hardness, SoundType sound) {
 		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, RubyMod.id(name));
@@ -43,6 +44,7 @@ public final class ModBlocks {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(tab -> {
 			tab.accept(RUBY_ORE);
 			tab.accept(DEEPSLATE_RUBY_ORE);
+			tab.accept(RUBY_BLOCK);
 		});
 	}
 }
