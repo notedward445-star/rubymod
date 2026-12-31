@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "ruby": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "rubymod:ruby"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ruby"
+    ]
+  ],
+  "display": {
+    "title": {
+      "translate": "advancements.rubymod.red_emerald.title"
+    },
+    "description": {
+      "translate": "advancements.rubymod.red_emerald.description"
+    },
+    "icon": {
+      "id": "rubymod:ruby"
+    },
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

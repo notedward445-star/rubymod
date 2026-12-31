@@ -1,7 +1,6 @@
 {
   "values": [
     "rubymod:ruby_ore",
-    "rubymod:deepslate_ruby_ore",
     "rubymod:ruby_block"
   ]
 }

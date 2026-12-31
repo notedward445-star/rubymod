@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "pickaxe": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "rubymod:ruby_pickaxe"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pickaxe"
+    ]
+  ],
+  "display": {
+    "title": {
+      "translate": "advancements.rubymod.mine_like_a_king.title"
+    },
+    "description": {
+      "translate": "advancements.rubymod.mine_like_a_king.description"
+    },
+    "icon": {
+      "id": "rubymod:ruby_pickaxe"
+    }
+  },
+  "parent": "rubymod:red_emerald"
+}

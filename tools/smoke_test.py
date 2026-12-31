@@ -42,14 +42,21 @@ def run(command):
 
 run("forceload add -64 -64 63 63")
 time.sleep(60)
-# Count generated ore in a few chunks by replacing it.
-total = 0
-for x in (-64, -32, 0, 32):
-    for z in (-32, 0):
-        for ore in ("ruby_ore", "deepslate_ruby_ore"):
-            reply = send(2, f"fill {x} -20 {z} {x+15} 44 {z+15} minecraft:glass replace rubymod:{ore}")
-            total += sum(int(n) for n in re.findall(r"\d+", reply))
-note("notice", f"ore blocks found in 8 chunks: {total}")
+# Count generated ore by height in 64 chunks by replacing it.
+bands = {(-64, 11): 0, (12, 19): 0, (20, 31): 0, (32, 63): 0}
+for x in range(-64, 64, 16):
+    for z in range(-64, 64, 16):
+        for low, high in bands:
+            reply = send(2, f"fill {x} {low} {z} {x+15} {high} {z+15} minecraft:glass replace rubymod:ruby_ore")
+            found = re.search(r"filled (\d+)", reply)
+            bands[(low, high)] += int(found.group(1)) if found else 0
+            if not found and "No blocks" not in reply:
+                note("error", reply)
+                bad.append(reply)
+note("notice", "ore by height in 64 chunks: " + ", ".join(f"y{l}..{h}={n}" for (l, h), n in bands.items()))
+if bands[(-64, 11)] or not bands[(12, 19)]:
+    note("error", "ore height rule is broken")
+    bad.append("height")
 # Drop rules.
 send(2, "setblock 0 200 0 rubymod:ruby_ore")
 results = []

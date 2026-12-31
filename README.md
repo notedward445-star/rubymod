@@ -8,7 +8,7 @@
 Test in a dev client with `./gradlew runClient`.
 
 ## Crafting
-Rubies: mine ruby ore with a golden pickaxe (most common around y=12; rare clusters on the surface).
+Rubies: mine ruby ore with a golden pickaxe (y=12 and up, most common near 12; rare clusters on the surface).
 Tools and armor use the normal vanilla shapes with rubies (and sticks).
 
 ## Balance

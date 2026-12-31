@@ -29,3 +29,9 @@ Ruby Tier mod, Minecraft 26.3, Fabric, Java 25. GitHub Actions builds it and upl
 - Replaced default textures with the owner's Ruby_Items.zip and pack textures with programmerartruby.zip.
 - Not in those zips, so derived: deepslate ore, both spear textures, baby armor.
 - Added Block of Ruby (9 rubies, reversible; any pickaxe).
+
+## 2026-12-30: mining time, height rules, advancements
+- Ruby ore hardness 280: about 35 s with an unenchanted golden pickaxe (speed 12). Efficiency/Haste make it faster.
+- Removed deepslate ruby ore. Ore now only at y=12 to 44, densest near 12 (biased_to_bottom); surface clusters also need y>=12.
+- Added advancements in data/rubymod/advancement/: Red Emerald? (tab root), Mine Like a King, Red Skin.
+- To check in game: mining time and that the three advancements pop.

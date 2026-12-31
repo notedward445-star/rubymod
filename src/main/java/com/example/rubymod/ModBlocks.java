@@ -18,8 +18,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /** Ruby ore. Which tool gets drops is set in data/rubymod/loot_table/blocks. */
 public final class ModBlocks {
-	public static final Block RUBY_ORE = register("ruby_ore", 3.0F, SoundType.STONE);
-	public static final Block DEEPSLATE_RUBY_ORE = register("deepslate_ruby_ore", 4.5F, SoundType.DEEPSLATE);
+	public static final Block RUBY_ORE = register("ruby_ore", 280.0F, SoundType.STONE);
 	public static final Block RUBY_BLOCK = register("ruby_block", 5.0F, SoundType.METAL);
 
 	private static Block register(String name, float hardness, SoundType sound) {
@@ -43,7 +42,6 @@ public final class ModBlocks {
 		generate("ruby_surface_cluster", GenerationStep.Decoration.VEGETAL_DECORATION);
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(tab -> {
 			tab.accept(RUBY_ORE);
-			tab.accept(DEEPSLATE_RUBY_ORE);
 			tab.accept(RUBY_BLOCK);
 		});
 	}

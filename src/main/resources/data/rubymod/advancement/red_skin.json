@@ -1,0 +1,48 @@
+{
+  "criteria": {
+    "helmet": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "rubymod:ruby_helmet"
+      }
+    },
+    "chestplate": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "rubymod:ruby_chestplate"
+      }
+    },
+    "leggings": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "rubymod:ruby_leggings"
+      }
+    },
+    "boots": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "rubymod:ruby_boots"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "helmet",
+      "chestplate",
+      "leggings",
+      "boots"
+    ]
+  ],
+  "display": {
+    "title": {
+      "translate": "advancements.rubymod.red_skin.title"
+    },
+    "description": {
+      "translate": "advancements.rubymod.red_skin.description"
+    },
+    "icon": {
+      "id": "rubymod:ruby_chestplate"
+    }
+  },
+  "parent": "rubymod:red_emerald"
+}
